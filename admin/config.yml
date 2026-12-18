@@ -1,0 +1,20 @@
+backend:
+  name: github
+  repo: Terminal-de-Bolso/Terminal-de-Bolso
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/Terminal-de-Bolso/assets/uploads"
+
+collections:
+  - name: "posts"
+    label: "Posts"
+    folder: "_posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: "post" }
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Data", name: "date", widget: "datetime" }
+      - { label: "Categorias", name: "categories", widget: "list", default: ["linux"] }
+      - { label: "Corpo", name: "body", widget: "markdown" }
