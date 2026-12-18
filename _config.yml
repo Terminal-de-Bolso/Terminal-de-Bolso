@@ -1,0 +1,14 @@
+title: "Terminal de Bolso"
+description: "Guias práticos de Linux, programação, hardware e tecnologia explicados sem enrolação."
+author: "Marcos Vinicius"
+lang: "pt-BR"
+
+url: "https://terminal-de-bolso.github.io"
+baseurl: "/Terminal-de-Bolso"
+
+permalink: /:categories/:year-:month-:day-:title/
+markdown: kramdown
+highlighter: rouge
+
+plugins:
+  - jekyll-sitemap

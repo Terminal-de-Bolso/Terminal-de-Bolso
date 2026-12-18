@@ -1,0 +1,15 @@
+---
+layout: default
+title: Arquivo
+---
+<h1>Arquivo — Todos os posts ({{ site.posts.size }})</h1>
+{% for post in site.posts %}
+  <article class="card-post">
+    <div class="meta">
+      {% if post.categories.size > 0 %}<span class="tag">{{ post.categories | first }}</span> · {% endif %}
+      {{ post.date | date: "%d/%m/%Y" }}
+    </div>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p>{{ post.excerpt | strip_html | truncate: 170 }}</p>
+  </article>
+{% endfor %}

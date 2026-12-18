@@ -1,0 +1,71 @@
+---
+layout: default
+---
+<article class="post-completo">
+  <div class="meta">
+    {% if page.categories.size > 0 %}<span class="tag">{{ page.categories | first }}</span> · {% endif %}
+    Por {{ page.author | default: site.author }} · {{ page.date | date: "%d/%m/%Y" }}
+  </div>
+  <h1 class="titulo-post">{{ page.title }}</h1>
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  <div class="autor-box">
+    <div class="autor-avatar" aria-hidden="true">MV</div>
+    <div>
+      <strong>Escrito por {{ page.author | default: site.author }}</strong>
+      <p>Autor do Terminal de Bolso. Guias práticos sobre Linux, software livre e hardware.</p>
+    </div>
+  </div>
+
+  <div class="nav-posts">
+    {% if page.previous.url %}
+      <a class="nav-post-card" href="{{ page.previous.url | relative_url }}">
+        <small>← Post anterior</small>
+        <span>{{ page.previous.title }}</span>
+      </a>
+    {% endif %}
+    {% if page.next.url %}
+      <a class="nav-post-card" href="{{ page.next.url | relative_url }}">
+        <small>Próximo post →</small>
+        <span>{{ page.next.title }}</span>
+      </a>
+    {% endif %}
+  </div>
+
+  {% assign cat_atual = page.categories | first %}
+  {% assign rel_count = 0 %}
+  {% for p in site.posts %}
+    {% if p.url != page.url and cat_atual and p.categories contains cat_atual and rel_count < 2 %}
+      {% if rel_count == 0 %}<section class="relacionados"><h3>Leia também</h3><div class="relacionados-grid">{% endif %}
+      <a class="rel-card" href="{{ p.url | relative_url }}">
+        <small>{{ p.date | date: "%d/%m/%Y" }}</small>
+        <strong>{{ p.title }}</strong>
+      </a>
+      {% assign rel_count = rel_count | plus: 1 %}
+    {% endif %}
+  {% endfor %}
+  {% if rel_count > 0 %}</div></section>{% endif %}
+
+  <section class="comentarios">
+    <h2>Comentários</h2>
+    <script src="https://giscus.app/client.js"
+      data-repo="Terminal-de-Bolso/Terminal-de-Bolso"
+      data-repo-id="R_kgDOVniHSw"
+      data-category="Announcements"
+      data-category-id="DIC_kwDOVniHS84DKsJV"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="bottom"
+      data-theme="preferred_color_scheme"
+      data-lang="pt"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </section>
+
+  <p><a class="voltar" href="{{ '/' | relative_url }}">← Voltar para os posts</a></p>
+</article>

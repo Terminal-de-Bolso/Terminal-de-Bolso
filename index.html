@@ -1,0 +1,72 @@
+---
+layout: default
+title: Início
+---
+<section class="hero">
+  <div class="prompt">~$ aprender --sem-pressa</div>
+  <h1>Tecnologia explicada <em>com calma.</em></h1>
+  <p>Um blog sobre Linux, programação e hardware.<br>Guias práticos, textos diretos e sem enrolação.</p>
+  <div class="hero-acoes">
+    <a class="prim" href="#posts">Ler os posts</a>
+    <a class="sec" href="#terminal">Cantinho do terminal</a>
+  </div>
+</section>
+
+<section id="posts">
+  <h2 class="secao-titulo">Últimos posts</h2>
+  {% for post in site.posts limit:3 %}
+    <article class="card-post">
+      <div class="meta">
+        {% if post.categories.size > 0 %}<span class="tag">{{ post.categories | first }}</span> · {% endif %}
+        {{ post.date | date: "%d/%m/%Y" }}
+      </div>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <p>{{ post.excerpt | strip_html | truncate: 170 }}</p>
+    </article>
+  {% endfor %}
+  <p><a class="ler-mais" href="{{ '/arquivo/' | relative_url }}">Ver todos os {{ site.posts.size }} posts no arquivo →</a></p>
+</section>
+
+<section id="terminal">
+  <h2 class="secao-titulo">Cantinho do terminal</h2>
+  <div class="cmd"><code>ls -lah</code><span>Lista os arquivos (inclusive ocultos) com o tamanho legível.</span><button class="cp" type="button">Copiar</button></div>
+  <div class="cmd"><code>df -h</code><span>Mostra quanto espaço livre ainda resta no disco.</span><button class="cp" type="button">Copiar</button></div>
+  <div class="cmd"><code>free -h</code><span>Mostra quanta memória RAM e swap estão em uso.</span><button class="cp" type="button">Copiar</button></div>
+  <div class="cmd"><code>python3 -m http.server</code><span>Abre um servidor web local na pasta atual para testes.</span><button class="cp" type="button">Copiar</button></div>
+</section>
+
+<section id="sobre">
+  <h2 class="secao-titulo">Sobre o blog</h2>
+  <p>O <strong>Terminal de Bolso</strong> nasceu da vontade de explicar tecnologia de um jeito simples, acessível e prático.</p>
+  <div class="autor-box">
+    <div class="autor-avatar" aria-hidden="true">MV</div>
+    <div>
+      <strong>Marcos Vinicius</strong>
+      <p>Entusiasta de software livre, Linux e programação. Escrevo para documentar o que aprendo e ajudar quem está começando.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <h2 class="secao-titulo">Contato &amp; Links</h2>
+  <a class="canal-yt" href="https://www.youtube.com/@TerminalDeBolso" target="_blank" rel="noopener noreferrer">
+    <span class="canal-info">
+      <span class="canal-nome">Terminal de Bolso</span>
+      <span class="canal-handle">@TerminalDeBolso</span>
+      <span class="canal-desc">Software livre, Android e hardware antigo.</span>
+    </span>
+    <span class="canal-btn">Ver no YouTube →</span>
+  </a>
+  <div class="contato-grid">
+    <div class="contato-card">
+      <h3>GitHub &amp; Código</h3>
+      <p>Acompanhe o repositório oficial ou abra issues.</p>
+      <a href="https://github.com/Terminal-de-Bolso/Terminal-de-Bolso" target="_blank" rel="noopener noreferrer">Acessar GitHub →</a>
+    </div>
+    <div class="contato-card">
+      <h3>Arquivo completo</h3>
+      <p>Veja todos os artigos publicados por ordem cronológica.</p>
+      <a href="{{ '/arquivo/' | relative_url }}">Explorar artigos →</a>
+    </div>
+  </div>
+</section>

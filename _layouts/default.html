@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'pt-BR' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+  <meta name="author" content="{{ site.author }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script>
+    try {
+      var t = localStorage.getItem('tema');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body{% if page.layout == 'post' %} data-post="1"{% endif %}>
+  <div id="progresso-leitura" aria-hidden="true"></div>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="{{ '/' | relative_url }}">Terminal <span>de Bolso</span></a>
+      <button id="tema" type="button">Tema</button>
+      <nav>
+        <a href="{{ '/' | relative_url }}#posts">Posts</a>
+        <a href="{{ '/arquivo/' | relative_url }}">Arquivo</a>
+        <a href="{{ '/' | relative_url }}#terminal">Terminal</a>
+        <a href="{{ '/' | relative_url }}#sobre">Sobre</a>
+        <a href="{{ '/' | relative_url }}#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {{ content }}
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © 2026 {{ site.title }} · Por {{ site.author }} · <a href="{{ '/privacidade/' | relative_url }}">Privacidade</a>
+    </div>
+  </footer>
+
+  <button id="voltar-topo" type="button" aria-label="Voltar ao topo">↑ Topo</button>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('tema');
+      var root = document.documentElement;
+      function atual() {
+        if (root.dataset.theme === 'dark' || root.dataset.theme === 'light') return root.dataset.theme;
+        return (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      function rotulo() {
+        if (btn) btn.textContent = atual() === 'dark' ? '☀ Claro' : '☾ Escuro';
+      }
+      rotulo();
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = atual() === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try { localStorage.setItem('tema', next); } catch (e) {}
+          rotulo();
+          var frame = document.querySelector('iframe.giscus-frame');
+          if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage({ giscus: { setConfig: { theme: next } } }, 'https://giscus.app');
+          }
+        });
+      }
+
+      var topo = document.getElementById('voltar-topo');
+      var prog = document.getElementById('progresso-leitura');
+      window.addEventListener('scroll', function () {
+        if (topo) topo.classList.toggle('visivel', window.scrollY > 360);
+        if (prog && document.body.dataset.post === '1') {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          prog.style.display = 'block';
+          prog.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0).toFixed(1) + '%';
+        }
+      }, { passive: true });
+
+      if (topo) {
+        topo.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      document.querySelectorAll('.cp').forEach(function (cpBtn) {
+        cpBtn.addEventListener('click', async function () {
+          var cmd = cpBtn.closest('.cmd');
+          var code = cmd && cmd.querySelector('code');
+          if (!code || !navigator.clipboard) return;
+          try {
+            await navigator.clipboard.writeText(code.textContent);
+            cpBtn.textContent = 'Copiado!';
+            setTimeout(function () { cpBtn.textContent = 'Copiar'; }, 1800);
+          } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
