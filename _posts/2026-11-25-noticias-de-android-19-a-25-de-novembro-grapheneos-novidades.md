@@ -6,7 +6,7 @@ categories:
   - Android
 ---
 
-> \> 🎥 \*\*Assista ao vídeo completo:\*\* [Clique aqui para assistir no YouTube] (https://youtu.be/cNZdBwnIGxQ?is=L7A958o4tpGu1df)
+> 🎥 **Assista ao vídeo completo:** [Clique aqui para assistir no YouTube](https://youtu.be/cNZdBwnIGxQ)
 
 Confira o resumo das principais novidades do ecossistema Android, privacidade e segurança entre os dias 19 e 25 de novembro:
 
