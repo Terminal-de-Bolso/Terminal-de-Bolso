@@ -12,3 +12,9 @@ highlighter: rouge
 
 plugins:
   - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: "admin"
+    values:
+      sitemap: false
