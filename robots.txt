@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /Terminal-de-Bolso/admin/
+
+Sitemap: https://github.io
