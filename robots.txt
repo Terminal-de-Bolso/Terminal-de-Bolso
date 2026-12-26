@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /Terminal-de-Bolso/admin/
 
 Sitemap: https://terminal-de-bolso.github.io/Terminal-de-Bolso/sitemap.xml

@@ -2,19 +2,40 @@ title: "Terminal de Bolso"
 description: "Guias práticos de Linux, programação, hardware e tecnologia explicados sem enrolação."
 author: "Marcos Vinicius"
 lang: "pt-BR"
+locale: "pt_BR"
+timezone: "America/Sao_Paulo"
 
 url: "https://terminal-de-bolso.github.io"
 baseurl: "/Terminal-de-Bolso"
 
+# Imagem padrão usada em OpenGraph/Twitter Cards quando o post não definir "image"
+og_image: "/canal.jpg"
+
+# Mantido igual ao atual para não quebrar links já indexados no Google.
+# Para novos posts, use slugs sem acento nem cedilha no nome do arquivo ou campo "slug".
 permalink: /:categories/:year-:month-:day-:title/
+
 markdown: kramdown
 highlighter: rouge
 
 plugins:
   - jekyll-sitemap
+  - jekyll-feed
 
+feed:
+  path: feed.xml
+  posts_limit: 20
+
+# Padrões globais
 defaults:
   - scope:
       path: "admin"
     values:
       sitemap: false
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Marcos Vinicius"
+      image: "/canal.jpg"

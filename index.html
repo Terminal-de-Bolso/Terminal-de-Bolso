@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Início
+description: "Guias práticos de Linux, programação, hardware e tecnologia explicados sem enrolação."
 ---
 <section class="hero">
   <div class="prompt">~$ aprender --sem-pressa</div>
@@ -15,13 +16,16 @@ title: Início
 <section id="posts">
   <h2 class="secao-titulo">Últimos posts</h2>
   {% for post in site.posts limit:3 %}
+    {% assign palavras = post.content | strip_html | number_of_words %}
+    {% assign minutos = palavras | divided_by: 180 %}
+    {% if minutos < 1 %}{% assign minutos = 1 %}{% endif %}
     <article class="card-post">
       <div class="meta">
         {% if post.categories.size > 0 %}<span class="tag">{{ post.categories | first }}</span> · {% endif %}
-        {{ post.date | date: "%d/%m/%Y" }}
+        {{ post.date | date: "%d/%m/%Y" }} · {{ minutos }} min de leitura
       </div>
       <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-      <p>{{ post.excerpt | strip_html | truncate: 170 }}</p>
+      <p>{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncatewords: 28 }}</p>
     </article>
   {% endfor %}
   <p><a class="ler-mais" href="{{ '/arquivo/' | relative_url }}">Ver todos os {{ site.posts.size }} posts no arquivo →</a></p>
@@ -39,7 +43,8 @@ title: Início
   <h2 class="secao-titulo">Sobre o blog</h2>
   <p>O <strong>Terminal de Bolso</strong> nasceu da vontade de explicar tecnologia de um jeito simples, acessível e prático.</p>
   <div class="autor-box">
-    <div class="autor-avatar" aria-hidden="true">MV</div>
+    <img class="autor-avatar-img" src="{{ '/canal.jpg' | relative_url }}" alt="Foto de Marcos Vinicius" width="52" height="52" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+    <div class="autor-avatar" aria-hidden="true" style="display:none;">MV</div>
     <div>
       <strong>Marcos Vinicius</strong>
       <p>Entusiasta de software livre, Linux e programação. Escrevo para documentar o que aprendo e ajudar quem está começando.</p>
@@ -49,7 +54,7 @@ title: Início
 
 <section id="contato">
   <h2 class="secao-titulo">Contato &amp; Links</h2>
-    <a class="canal-yt" href="https://www.youtube.com/@TerminalDeBolso" target="_blank" rel="noopener noreferrer">
+  <a class="canal-yt" href="https://www.youtube.com/@TerminalDeBolso" target="_blank" rel="noopener noreferrer">
     <img class="canal-avatar" src="{{ '/canal.jpg' | relative_url }}" alt="Foto do canal Terminal de Bolso" width="64" height="64" loading="lazy">
     <span class="canal-info">
       <span class="canal-nome">Terminal de Bolso</span>
@@ -65,9 +70,9 @@ title: Início
       <a href="https://github.com/Terminal-de-Bolso/Terminal-de-Bolso" target="_blank" rel="noopener noreferrer">Acessar GitHub →</a>
     </div>
     <div class="contato-card">
-      <h3>Arquivo completo</h3>
-      <p>Veja todos os artigos publicados por ordem cronológica.</p>
-      <a href="{{ '/arquivo/' | relative_url }}">Explorar artigos →</a>
+      <h3>Arquivo &amp; RSS</h3>
+      <p>Veja todos os artigos ou assine pelo leitor de feeds.</p>
+      <a href="{{ '/arquivo/' | relative_url }}">Explorar artigos →</a> · <a href="{{ '/feed.xml' | relative_url }}">Feed RSS</a>
     </div>
   </div>
 </section>

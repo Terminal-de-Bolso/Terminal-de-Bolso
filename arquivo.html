@@ -1,16 +1,52 @@
 ---
 layout: default
 title: Arquivo
+description: "Lista completa de artigos do Terminal de Bolso com busca e filtro por categoria."
 permalink: /arquivo/
 ---
-<h1>Arquivo — Todos os posts ({{ site.posts.size }})</h1>
-{% for post in site.posts %}
-  <article class="card-post">
-    <div class="meta">
-      {% if post.categories.size > 0 %}<span class="tag">{{ post.categories | first }}</span> · {% endif %}
-      {{ post.date | date: "%d/%m/%Y" }}
-    </div>
-    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-    <p>{{ post.excerpt | strip_html | truncate: 170 }}</p>
-  </article>
-{% endfor %}
+<h1>Arquivo — Todos os posts (<span id="contagem-posts">{{ site.posts.size }}</span>)</h1>
+
+<div class="arquivo-controles">
+  <label class="busca-label" for="busca-arquivo">Buscar artigos</label>
+  <input
+    id="busca-arquivo"
+    class="busca-input"
+    type="search"
+    placeholder="Buscar por título, comando ou assunto..."
+    autocomplete="off"
+  >
+  <div class="filtros-cat" role="group" aria-label="Filtrar por categoria">
+    <button class="filtro-btn ativo" type="button" data-cat="todos">Todos ({{ site.posts.size }})</button>
+    {% assign cats = site.categories | sort %}
+    {% for c in cats %}
+      <button class="filtro-btn" type="button" data-cat="{{ c[0] | downcase | escape }}">{{ c[0] }} ({{ c[1].size }})</button>
+    {% endfor %}
+  </div>
+</div>
+
+<div id="lista-arquivo">
+  {% for post in site.posts %}
+    {% assign cat = post.categories | first | default: '' %}
+    {% assign palavras = post.content | strip_html | number_of_words %}
+    {% assign minutos = palavras | divided_by: 180 %}
+    {% if minutos < 1 %}{% assign minutos = 1 %}{% endif %}
+    {% assign resumo = post.description | default: post.excerpt | strip_html | strip_newlines | truncatewords: 28 %}
+    <article
+      class="card-post"
+      data-cat="{{ cat | downcase | escape }}"
+      data-busca="{{ post.title | append: ' ' | append: cat | append: ' ' | append: resumo | downcase | escape }}"
+    >
+      <div class="meta">
+        {% if cat != '' %}<span class="tag">{{ cat }}</span> · {% endif %}
+        {{ post.date | date: "%d/%m/%Y" }} · {{ minutos }} min de leitura
+      </div>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <p>{{ resumo }}</p>
+    </article>
+  {% endfor %}
+</div>
+
+<p id="arquivo-vazio" class="estado-vazio" hidden>
+  Nenhum artigo encontrado para esse filtro.
+  <button id="limpar-filtro" type="button">Limpar busca</button>
+</p>
