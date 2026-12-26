@@ -1,18 +1,25 @@
 ---
 layout: default
 ---
+{% assign palavras = content | strip_html | number_of_words %}
+{% assign minutos = palavras | divided_by: 180 %}
+{% if minutos < 1 %}{% assign minutos = 1 %}{% endif %}
+
 <article class="post-completo">
   <div class="meta">
     {% if page.categories.size > 0 %}<span class="tag">{{ page.categories | first }}</span> · {% endif %}
-    Por {{ page.author | default: site.author }} · {{ page.date | date: "%d/%m/%Y" }}
+    Por {{ page.author | default: site.author }} · {{ page.date | date: "%d/%m/%Y" }} · {{ minutos }} min de leitura
   </div>
+
   <h1 class="titulo-post">{{ page.title }}</h1>
+
   <div class="post-content">
     {{ content }}
   </div>
 
   <div class="autor-box">
-    <div class="autor-avatar" aria-hidden="true">MV</div>
+    <img class="autor-avatar-img" src="{{ '/canal.jpg' | relative_url }}" alt="Foto de {{ page.author | default: site.author }}" width="52" height="52" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+    <div class="autor-avatar" aria-hidden="true" style="display:none;">MV</div>
     <div>
       <strong>Escrito por {{ page.author | default: site.author }}</strong>
       <p>Autor do Terminal de Bolso. Guias práticos sobre Linux, software livre e hardware.</p>
@@ -46,6 +53,20 @@ layout: default
       {% assign rel_count = rel_count | plus: 1 %}
     {% endif %}
   {% endfor %}
+  {% if rel_count < 2 %}
+    {% for p in site.posts %}
+      {% if p.url != page.url and rel_count < 2 %}
+        {% unless p.categories contains cat_atual %}
+          {% if rel_count == 0 %}<section class="relacionados"><h3>Leia também</h3><div class="relacionados-grid">{% endif %}
+          <a class="rel-card" href="{{ p.url | relative_url }}">
+            <small>{{ p.date | date: "%d/%m/%Y" }}</small>
+            <strong>{{ p.title }}</strong>
+          </a>
+          {% assign rel_count = rel_count | plus: 1 %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
   {% if rel_count > 0 %}</div></section>{% endif %}
 
   <section class="comentarios">
