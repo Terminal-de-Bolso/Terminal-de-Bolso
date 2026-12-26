@@ -3,6 +3,7 @@ layout: post
 title: "Melhores Distros Linux para Reviver um PC Antigo"
 date: 2026-11-11 12:00:00 -0300
 categories: [Linux]
+excerpt: "Conheça as melhores distribuições Linux leves para dar vida nova a notebooks e desktops antigos."
 ---
 
 Para quem tem um computador antigo encostado empoeirando, dar uma nova vida a ele com Linux é uma das melhores escolhas possíveis. Sistemas operacionais leves conseguem transformar máquinas consideradas "obsoletas" em ferramentas rápidas e perfeitamente úteis para navegação, estudo e tarefas do dia a dia.

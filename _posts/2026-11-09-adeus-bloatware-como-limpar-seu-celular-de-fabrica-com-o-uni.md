@@ -3,6 +3,7 @@ layout: post
 title: "Adeus, Bloatware: Como Limpar seu Celular de Fábrica com o Universal Android Debloater (UAD)"
 date: 2026-11-09 12:00:00 -0300
 categories: [Android]
+excerpt: "Aprenda a remover aplicativos pré-instalados do Android sem root usando o Universal Android Debloater (UAD)."
 ---
 
 Se você já comprou um smartphone intermediário ou topo de linha, sabe o incômodo: o aparelho vem entupido de aplicativos pré-instalados de fábrica — os famosos bloatwares. São redes sociais, jogos patrocinados, ferramentas duplicadas e serviços de rastreamento que você nunca pediu, rodam em segundo plano, consomem bateria e ocupam espaço valioso.

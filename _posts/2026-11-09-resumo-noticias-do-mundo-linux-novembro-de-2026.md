@@ -3,6 +3,7 @@ layout: post
 title: "🐧 Resumo — Notícias do Mundo Linux (Novembro de 2026)"
 date: 2026-11-09 12:00:00 -0300
 categories: [Linux]
+excerpt: "Destaques do mundo Linux em novembro de 2026: falhas encontradas com IA, vulnerabilidades em containers no Ubuntu e Kernel 7.4."
 ---
 
 Segurança e IA: A OpenAI encontrou 948 falhas de root no kernel Linux em poucas horas usando IA, acendendo um alerta máximo sobre a velocidade de ataques e a necessidade urgente de atualizar os sistemas. Destacam-se também as vulnerabilidades CVE-2026-98432 e CVE-2026-90521 (escape de containers no Ubuntu).

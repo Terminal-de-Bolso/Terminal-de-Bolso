@@ -4,6 +4,7 @@ title: 'Notícias de Android (19 a 25 de novembro): GrapheneOS, novidades do Goo
 date: 2026-11-25 12:00:00 -0300
 categories:
   - Android
+excerpt: "Polêmica entre GrapheneOS e Google, novidades de novembro do Android no Quick Share e Play Store e patch de segurança da Samsung."
 ---
 
 > 🎥 **Assista ao vídeo completo:** [Clique aqui para assistir no YouTube](https://youtu.be/cNZdBwnIGxQ)

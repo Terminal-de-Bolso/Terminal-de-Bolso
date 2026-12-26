@@ -3,6 +3,7 @@ layout: post
 title: "Linux: 4 novidades da semana (Debian, CachyOS, KDE e Epic Games)"
 date: 2026-11-23 12:00:00 -0300
 categories: [Linux]
+excerpt: "Resumo semanal com atualizações do Debian e CachyOS, novo terminal do KDE acelerado por GPU e launcher da Epic Games via Flatpak."
 ---
 
 O resumo da semana no Terminal de Bolso (período de 16 a 22 de novembro) cobre quatro movimentações relevantes no ecossistema Linux: atualização pontual de estabilidade no Debian, ajustes voltados a jogos e recuperação no CachyOS, um novo terminal acelerado por GPU do KDE e a chegada de um pacote do launcher da Epic Games via Flatpak.

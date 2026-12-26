@@ -4,6 +4,7 @@ title: Como testar várias distros Linux com um só pendrive (Ventoy)
 date: 2026-12-19T16:08:00
 categories:
   - Linux
+excerpt: "Com o Ventoy você prepara o pendrive uma única vez e depois basta copiar as ISOs para testar várias distros Linux sem formatar de novo."
 ---
 
 Quer testar uma distro Linux sem instalar nada? Com o **Ventoy** você prepara o pendrive uma vez e depois é só copiar as ISOs para ele.
