@@ -88,24 +88,24 @@ body{
   position:sticky;
   top:0;
   z-index:50;
-  padding:.8rem 0;
+  padding:.7rem 0;
   border-bottom:1px solid var(--line);
-  background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(12px);
+  background:var(--bg);
 }
 .header-inner{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:.75rem 1rem;
+  gap:.5rem .75rem;
   flex-wrap:wrap;
 }
 .logo{
   font-weight:800;
-  font-size:1.25rem;
+  font-size:1.15rem;
   color:var(--ink);
   text-decoration:none;
   white-space:nowrap;
+  flex-shrink:0;
 }
 .logo span{
   background:var(--pastel);
@@ -115,7 +115,7 @@ body{
 }
 .header-nav{
   display:flex;
-  gap:.2rem;
+  gap:.1rem;
   flex-wrap:wrap;
   align-items:center;
   margin-left:auto;
@@ -123,10 +123,10 @@ body{
 .header-nav a{
   color:var(--ink);
   font-weight:700;
-  font-size:.82rem;
+  font-size:.78rem;
   text-transform:uppercase;
   text-decoration:none;
-  padding:.35rem .6rem;
+  padding:.32rem .48rem;
   border-radius:8px;
   white-space:nowrap;
 }
@@ -137,9 +137,10 @@ body{
   color:var(--ink);
   border:1px solid var(--line);
   border-radius:999px;
-  font-size:.82rem;
-  padding:.35rem .8rem;
+  font-size:.78rem;
+  padding:.32rem .68rem;
   white-space:nowrap;
+  flex-shrink:0;
 }
 
 .hero{padding:3.25rem 0 2.2rem}
@@ -196,7 +197,7 @@ body{
   margin-bottom:.95rem;
 }
 .card-post h2{margin:.35rem 0 .45rem;font-size:1.25rem;line-height:1.32}
-.card-post h2 a{color:var(--ink);text-decoration:none}
+.card-post h2 a{display:block;color:var(--ink);text-decoration:none}
 .card-post h2 a:hover{color:var(--accent);text-decoration:underline}
 .card-post p{margin:.35rem 0 0;color:var(--muted)}
 
@@ -330,11 +331,16 @@ body{
   gap:.85rem;
   margin-top:.85rem;
 }
+.contato-card h3{margin:0 0 .35rem;font-size:1.05rem}
+.contato-card p{margin:0 0 .6rem;color:var(--muted);font-size:.94rem}
+.contato-card a{color:var(--accent);font-weight:700;text-decoration:none}
+.contato-card a:hover{text-decoration:underline}
 .nav-post-card small,.rel-card small{display:block;color:var(--muted);font-size:.82rem;margin-bottom:.25rem}
 .nav-post-card span,.rel-card strong{font-weight:700;color:var(--ink)}
 
 /* Post completo e botão copiar em blocos de código */
 .titulo-post{font-size:clamp(1.7rem,5vw,2.35rem);line-height:1.18;margin:.45rem 0 1.2rem;text-wrap:balance}
+.post-completo>p a:not(.voltar){color:var(--accent);font-weight:600}
 .post-content img{max-width:100%;height:auto;border-radius:10px}
 .post-content a{color:var(--accent)}
 .post-content pre{
@@ -409,9 +415,22 @@ footer{border-top:1px solid var(--line);padding:1.75rem 0;margin-top:2.5rem;colo
 footer a{color:var(--accent);text-decoration:none}
 footer a:hover{text-decoration:underline}
 
+@media (max-width:730px){
+  html{scroll-padding-top:6.5rem}
+  .header-inner{gap:.45rem}
+  .logo{font-size:1.08rem}
+  #tema{padding:.28rem .6rem;font-size:.76rem}
+  .header-nav{margin-left:0;order:3;width:100%;gap:0;justify-content:space-between;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .header-nav::-webkit-scrollbar{display:none}
+  .header-nav a{font-size:.72rem;padding:.28rem .35rem}
+}
+
 @media (max-width:640px){
-  .header-nav{margin-left:0;order:3;width:100%}
   .autor-box{flex-direction:column}
+}
+
+@media (max-width:420px){
+  .header-nav a{font-size:.68rem;padding:.28rem .22rem}
 }
 
 @media (prefers-reduced-motion:reduce){
